@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#F5F5F7" />
+    <title>稿件追踪 · 科研控制台</title>
+    <script>
+      try {
+        const locale = localStorage.getItem('tracker.locale')
+        if (locale === 'en' || (locale !== 'zh-CN' && !/^zh(?:-|$)/i.test(navigator.language))) {
+          document.documentElement.lang = 'en'
+          document.title = 'Manuscript Tracker · Research Console'
+        }
+        const theme = localStorage.getItem('tracker.theme')
+        const dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+        if (dark) document.querySelector('meta[name="theme-color"]').content = '#000000'
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
